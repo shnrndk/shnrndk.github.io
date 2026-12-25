@@ -1,0 +1,10 @@
+.DS_Store
+github-pages-prompt.md
+*.pdf
+*.docx
+shnrndk.github.io.zip
+preview.png
+node_modules/
+.render/
+docs/
+!public/cv.pdf

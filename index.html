@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahan Randika Kalutarage — Computer Science PhD Student &amp; Software Engineer</title>
+  <meta name="description" content="Sahan Randika Kalutarage studies automated testing of Android AR apps and AI-assisted unit testing at UT San Antonio. Former Senior Software Engineer at WSO2.">
+  <meta property="og:title" content="Sahan Randika Kalutarage">
+  <meta property="og:description" content="Software engineering, augmented reality and automated testing at UT San Antonio. Research, publications and experience.">
+  <meta property="og:image" content="https://shnrndk.github.io/sahan-1000.webp">
+  <meta property="og:url" content="https://shnrndk.github.io/">
+  <meta property="og:type" content="profile">
+  <link rel="canonical" href="https://shnrndk.github.io/">
+  <link rel="icon" href="./cube.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.tsx"></script>
+</head>
+<body id="top">
+  <div class="welcome" hidden aria-hidden="true"><!-- greetings --></div>
+  <script>
+    // Start before React loads. Only deliberate input dismisses the greeting.
+    (() => {
+      const intro = document.querySelector('.welcome');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!['', '#home', '#top'].includes(location.hash) || reduced.matches) return;
+      const events = ['pointerdown','keydown','wheel','touchstart','hashchange','pagehide'];
+      function end() {
+        intro.hidden = true;
+        events.forEach(type => window.removeEventListener(type, end));
+      }
+      events.forEach(type => window.addEventListener(type, end, {passive:true}));
+      intro.hidden = false;
+      setTimeout(end, 3000);
+    })();
+  </script>
+  <div id="root"></div>
+</body>
+</html>
